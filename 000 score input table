@@ -33,9 +33,30 @@ display(
     )
 )
 
+
+
 import inspect
 from BupaML.ml.utils import write_scoring_input_table
 
 # Inspect the recommended BupaML scoring input writer.
 print(inspect.signature(write_scoring_input_table))
 print(inspect.getsource(write_scoring_input_table))
+
+(**kwargs) -> str
+def write_scoring_input_table(**kwargs) -> str:
+    """
+    Writes model scoring table to Unity Catalog.
+    Abstracts write_input_table for clarity.
+    
+    Parameters:
+        **kwargs: All arguments passed to write_input_table (e.g., catalog, input_table_name, 
+                  batch_process_id, batch_process_dttm, deidentified, add_encrypted_id, id_column)
+    
+    Note: is_scoring is automatically set to True
+    """
+    return write_input_table(
+        is_scoring=True,
+        _suppress_warning=True,
+        **kwargs
+    )
+
