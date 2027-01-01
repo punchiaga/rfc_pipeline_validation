@@ -32,3 +32,10 @@ display(
         "tableName LIKE '%b081cd57f973%'"
     )
 )
+
+import inspect
+from BupaML.ml.utils import write_scoring_input_table
+
+# Inspect the recommended BupaML scoring input writer.
+print(inspect.signature(write_scoring_input_table))
+print(inspect.getsource(write_scoring_input_table))
