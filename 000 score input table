@@ -95,3 +95,30 @@ def write_scoring_input_table(**kwargs) -> str:
         **kwargs
     )
 
+======================
+Fix preview_table issue
+SOLUTION:
+=====================
+Remove this line and
+from hashlib import sha256
+
+Add
+
+# Preserve the MLOps-provided user prefix for environment isolation.
+if target_name == "deploy" and ml_catalog != "bdp4_prod_ml_deploy":
+    raise ValueError("Check the scoring deployment catalog.")
+
+if user_prefix and not re.fullmatch(r"[A-Za-z0-9_]+", user_prefix):
+    raise ValueError("Invalid input table prefix.")
+
+# Apply the configured prefix consistently across working and input tables.
+resolved_user_prefix = f"{user_prefix}_" if user_prefix else ""
+work_id = f"{resolved_user_prefix}{batch_process_id}"
+
+input_table_name = (
+    f"{resolved_user_prefix}{model_meta.cleaned_model_name}_score_input"
+)
+
+full_input_table_name = (
+    f"{model_meta.catalog}.{model_meta.data_schema}.{input_table_name}"
+)
