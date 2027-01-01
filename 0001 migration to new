@@ -58,3 +58,24 @@ source = inspect.getsource(
 )
 
 print("Migration support:", "rfc_verified_source_uri" in source)
+============
+
+score function fixed
+===================
+import importlib
+import rfc_scoring_functions
+
+# Reload the updated scoring module without restarting Python.
+importlib.invalidate_caches()
+importlib.reload(rfc_scoring_functions)
+
+from rfc_scoring_functions import resolve_models
+
+# Confirm migration support is available.
+import inspect
+
+print(
+    "Migration support:",
+    "rfc_verified_source_uri" in inspect.getsource(resolve_models)
+)
+
