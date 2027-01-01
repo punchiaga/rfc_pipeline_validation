@@ -122,3 +122,19 @@ input_table_name = (
 full_input_table_name = (
     f"{model_meta.catalog}.{model_meta.data_schema}.{input_table_name}"
 )
+
+===================
+Fix check_batch_id() implementation
+
+SOLUTION
+=================================
+# Prevent duplicate batch publication before feature preparation.
+if spark.catalog.tableExists(full_input_table_name):
+    if check_batch_id(
+        spark.table(full_input_table_name),
+        batch_process_id
+    ):
+        raise ValueError(
+            f"Batch {batch_process_id} already exists in "
+            f"{full_input_table_name}."
+        )
