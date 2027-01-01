@@ -42,3 +42,19 @@ if (
     or getattr(meta, "cleaned_model_name", None) != base
 ):
     raise ValueError("Check RFC model metadata and catalog configuration.")
+
+
+================
+further tests
+
+import inspect
+import rfc_scoring_functions
+
+# Confirm the scoring module location and migration support.
+print("Module location:", rfc_scoring_functions.__file__)
+
+source = inspect.getsource(
+    rfc_scoring_functions.resolve_models
+)
+
+print("Migration support:", "rfc_verified_source_uri" in source)
