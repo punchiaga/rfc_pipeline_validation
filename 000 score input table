@@ -33,7 +33,42 @@ display(
     )
 )
 
+SOLUTION:
+=============================
+from BupaML.ml.utils import (
+    add_batch_cols,
+    generate_batch_process_dttm,
+    write_scoring_input_table,
+)
 
+# Initialise the destination schema for first-time execution.
+# BupaML dev2 reads the destination before checking its existence.
+if not spark.catalog.tableExists(full_input_table_name):
+
+    empty_scoring_df = add_batch_cols(
+        scoring_df.limit(0),
+        batch_process_id,
+        str(batch_process_dttm)
+    )
+
+    empty_scoring_df.write.format("delta").mode(
+        "ignore"
+    ).saveAsTable(full_input_table_name)
+
+    print(f"Initialised scoring input table: {full_input_table_name}")
+
+# Persist the prepared scoring population using the BupaML scoring utility.
+written_table = write_scoring_input_table(
+    bupamodel=model_meta,
+    df=scoring_df,
+    input_table_name=input_table_name,
+    batch_process_dttm=str(batch_process_dttm),
+    catalog=model_meta.catalog,
+    batch_process_id=batch_process_id,
+    deidentified=False,
+    add_encrypted_id=False,
+    id_column="policy_id"
+)
 
 import inspect
 from BupaML.ml.utils import write_scoring_input_table
