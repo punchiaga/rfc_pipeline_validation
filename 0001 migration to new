@@ -1,1 +1,24 @@
 
+# Reference the existing RFC repository without modifying its structure.
+RFC_REPO_ROOT = (
+    "/Workspace/Users/nadeep.silva@bupa.com.au/"
+    "RFC2026/RFC_repo/ml-hi-customer-right-fit-cover"
+)
+
+CONFIG_LOCATION = f"{RFC_REPO_ROOT}/config"
+SCORING_LOCATION = f"{RFC_REPO_ROOT}/src/score"
+
+replace
+config_location="../../config"
+
+with
+config_location=CONFIG_LOCATION
+
+update
+import sys
+
+# Import scoring functions directly from the RFC repository.
+if SCORING_LOCATION not in sys.path:
+    sys.path.insert(0, SCORING_LOCATION)
+
+from rfc_scoring_functions import resolve_models
