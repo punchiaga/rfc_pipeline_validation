@@ -1,0 +1,7 @@
+Writing to bdp4_prod_ml_build.hi_customer_right_fit_cover_data.preview_b081cd57f973_hi_right_fit_cover_score_input
+/root/.ipykernel/23860/command-5511822892753022-2216360474:10: DeprecationWarning: write_input_table() is deprecated and will be removed in a future version. Use write_trainingset_table() for training data or write_scoring_input_table() for scoring data.
+  written_table = write_input_table(
+
+ [TABLE_OR_VIEW_NOT_FOUND] The table or view `bdp4_prod_ml_build`.`hi_customer_right_fit_cover_data`.`preview_b081cd57f973_hi_right_fit_cover_score_input` cannot be found. Verify the spelling and correctness of the schema and catalog.
+If you did not qualify the name with a schema, verify the current_schema() output, or qualify the name with the correct schema and catalog.
+To tolerate the error on drop use DROP VIEW IF EXISTS or DROP TABLE IF EXISTS. SQLSTATE: 42P01 
