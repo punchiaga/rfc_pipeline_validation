@@ -5,3 +5,30 @@ Writing to bdp4_prod_ml_build.hi_customer_right_fit_cover_data.preview_b081cd57f
  [TABLE_OR_VIEW_NOT_FOUND] The table or view `bdp4_prod_ml_build`.`hi_customer_right_fit_cover_data`.`preview_b081cd57f973_hi_right_fit_cover_score_input` cannot be found. Verify the spelling and correctness of the schema and catalog.
 If you did not qualify the name with a schema, verify the current_schema() output, or qualify the name with the correct schema and catalog.
 To tolerate the error on drop use DROP VIEW IF EXISTS or DROP TABLE IF EXISTS. SQLSTATE: 42P01 
+
+import inspect
+from BupaML.ml import utils
+
+# Verify the installed BupaML scoring input writer contracts.
+for function_name in [
+    "write_input_table",
+    "write_scoring_input_table"
+]:
+    function = getattr(utils, function_name, None)
+
+    if function:
+        print(f"\nFUNCTION: {function_name}")
+        print(inspect.signature(function))
+        print(inspect.getsource(function))
+
+
+# Identify existing scoring inputs and persisted feature preparation tables.
+display(
+    spark.sql("""
+        SHOW TABLES IN
+        bdp4_prod_ml_build.hi_customer_right_fit_cover_data
+    """).filter(
+        "tableName LIKE '%score_input%' OR "
+        "tableName LIKE '%b081cd57f973%'"
+    )
+)
