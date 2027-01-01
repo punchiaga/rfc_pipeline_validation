@@ -22,3 +22,23 @@ if SCORING_LOCATION not in sys.path:
     sys.path.insert(0, SCORING_LOCATION)
 
 from rfc_scoring_functions import resolve_models
+
+
+===============
+fix model location:
+
+# Load RFC metadata from the existing repository.
+meta = BupaModel(
+    config_location=CONFIG_LOCATION,
+    catalog=catalog,
+    model_name=base
+)
+
+# Verify the configured catalog, schemas and model identity.
+if (
+    meta.catalog != catalog
+    or meta.data_schema != source_schema
+    or meta.model_output_schema != destination
+    or getattr(meta, "cleaned_model_name", None) != base
+):
+    raise ValueError("Check RFC model metadata and catalog configuration.")
